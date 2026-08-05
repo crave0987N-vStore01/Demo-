@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed wedding venue profile with packages, facilities, gallery and contact.">
+  <title>Venue Profile | CeylonHost</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#0d7377"/><path d="M14 32V16h6.5c3.5 0 5.5 1.8 5.5 4.6 0 1.8-1 3.2-2.6 3.9L28 32h-4.2l-3.8-6.5H18V32H14zm4-10h2.3c1.5 0 2.4-.7 2.4-1.9s-.9-1.9-2.4-1.9H18v3.8zM30 32l4.5-16h4.2L43 32h-4.1l-.7-2.8h-4.4L33.1 32H30zm5.2-6h3l-1.5-5.7L35.2 26z" fill="white"/></svg>
+        <span>CeylonHost</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="venues.html" class="nav-link active">Venues</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="restaurants.html" class="nav-link">Restaurants</a>
+      </nav>
+      <div class="header-actions">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="profile-hero" id="coverImage">
+      <!-- Cover -->
+    </div>
+
+    <div class="container profile-header">
+      <div class="profile-header-inner">
+        <div class="profile-logo" id="venueLogo">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0d7377,#14919b);display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:700;" id="logoInitial">V</div>
+        </div>
+        <div class="profile-info">
+          <h1 id="venueName">Loading...</h1>
+          <div class="profile-meta">
+            <span id="venueCategory">Wedding Venue</span>
+            <span>•</span>
+            <span id="venueLocation">—</span>
+            <span>•</span>
+            <span class="listing-rating" id="venueRating">★ 4.8</span>
+          </div>
+          <p id="venueShortDesc" style="color:var(--text-light);margin-top:0.5rem;"></p>
+          <div class="profile-actions">
+            <a href="#inquiry" class="btn btn-primary">Send Inquiry</a>
+            <a href="#" class="btn btn-whatsapp" id="whatsappBtn" target="_blank" rel="noopener">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.124 1.526 5.87L.057 23.25a.5.5 0 00.612.612l5.38-1.47A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.78-.53-5.36-1.45l-.384-.23-3.99 1.09 1.09-3.99-.23-.384A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              WhatsApp
+            </a>
+            <button class="btn btn-outline" id="saveFav">♡ Save</button>
+            <button class="btn btn-outline" onclick="navigator.share?.({title:document.title,url:location.href}) || showToast('Link copied')">Share</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container profile-content">
+      <div class="profile-main">
+        <!-- About -->
+        <section>
+          <h2>About the Venue</h2>
+          <p id="venueDescription">Loading description...</p>
+          <div class="mt-2">
+            <strong>Year Established:</strong> <span id="yearEst">—</span> &nbsp;|&nbsp;
+            <strong>Owner:</strong> <span id="ownerName">—</span>
+          </div>
+        </section>
+
+        <!-- Venue Details -->
+        <section>
+          <h2>Venue Details</h2>
+          <div class="form-row" style="gap:1.5rem;">
+            <div>
+              <p><strong>Guest Capacity:</strong> <span id="capacity">—</span></p>
+              <p><strong>Hall Size:</strong> <span id="hallSize">—</span></p>
+              <p><strong>Number of Halls:</strong> <span id="numHalls">—</span></p>
+              <p><strong>Indoor / Outdoor:</strong> <span id="indoorOutdoor">—</span></p>
+            </div>
+            <div>
+              <p><strong>Parking Capacity:</strong> <span id="parking">—</span></p>
+              <p><strong>Bridal Room:</strong> <span id="bridalRoom">Yes</span></p>
+              <p><strong>Groom Room:</strong> <span id="groomRoom">Yes</span></p>
+              <p><strong>Air Conditioning:</strong> <span id="ac">Yes</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Facilities -->
+        <section>
+          <h2>Facilities & Features</h2>
+          <div class="facilities" id="facilitiesList">
+            <span class="facility-badge">Catering</span>
+            <span class="facility-badge">Decoration</span>
+            <span class="facility-badge">Poruwa Setup</span>
+            <span class="facility-badge">Stage Setup</span>
+            <span class="facility-badge">LED Screen</span>
+            <span class="facility-badge">Sound System</span>
+            <span class="facility-badge">Wi-Fi</span>
+            <span class="facility-badge">Generator</span>
+            <span class="facility-badge">Kids Area</span>
+            <span class="facility-badge">Wheelchair Access</span>
+          </div>
+        </section>
+
+        <!-- Packages -->
+        <section>
+          <h2>Packages & Pricing</h2>
+          <div class="packages-grid" id="packagesList">
+            <div class="package-card">
+              <h4>Basic Package</h4>
+              <div class="package-price">LKR 280,000</div>
+              <ul class="package-features">
+                <li>Hall rental (4 hours)</li>
+                <li>Basic stage & seating</li>
+                <li>Sound system</li>
+                <li>Parking</li>
+              </ul>
+              <button class="btn btn-outline btn-sm btn-block">Request Quote</button>
+            </div>
+            <div class="package-card featured">
+              <h4>Premium Package</h4>
+              <div class="package-price">LKR 450,000</div>
+              <ul class="package-features">
+                <li>Full day hall rental</li>
+                <li>Premium decoration</li>
+                <li>Catering for 200</li>
+                <li>LED screen & lighting</li>
+                <li>Bridal suite</li>
+              </ul>
+              <button class="btn btn-primary btn-sm btn-block">Request Quote</button>
+            </div>
+            <div class="package-card">
+              <h4>Luxury Package</h4>
+              <div class="package-price">LKR 750,000+</div>
+              <ul class="package-features">
+                <li>Complete venue transformation</li>
+                <li>Custom theme design</li>
+                <li>Gourmet catering</li>
+                <li>Full coordination</li>
+                <li>Photography partnership</li>
+              </ul>
+              <button class="btn btn-outline btn-sm btn-block">Request Quote</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Image & Video Gallery (PDF Structure) -->
+        <section>
+          <h2>Image & Video Gallery</h2>
+          
+          <div class="gallery-section">
+            <h3>Cover Photos</h3>
+            <div class="gallery-grid-captions">
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#0d7377,#14919b);"><div class="cover-placeholder">Main Hall View</div></div>
+                <figcaption><span class="caption-title">Grand Ballroom Entrance</span>Elegant main entrance with crystal chandelier</figcaption>
+              </figure>
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#095456,#c9a227);"><div class="cover-placeholder">Garden View</div></div>
+                <figcaption><span class="caption-title">Outdoor Lawn Area</span>Perfect for cocktail receptions</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="gallery-section" style="margin-top:1.5rem;">
+            <h3>Business Photos</h3>
+            <div class="gallery-grid-captions">
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#1a1a2e,#0d7377);"><div class="cover-placeholder">Interior</div></div>
+                <figcaption><span class="caption-title">Ballroom Interior</span>Capacity 800 guests • AC • LED screens</figcaption>
+              </figure>
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#14919b,#0d7377);"><div class="cover-placeholder">Bridal Suite</div></div>
+                <figcaption><span class="caption-title">Bridal Room</span>Private suite with makeup station</figcaption>
+              </figure>
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#c9a227,#095456);"><div class="cover-placeholder">Stage</div></div>
+                <figcaption><span class="caption-title">Main Stage Setup</span>Professional stage with lighting</figcaption>
+              </figure>
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#0d7377,#1a1a2e);"><div class="cover-placeholder">Parking</div></div>
+                <figcaption><span class="caption-title">Parking Area</span>200+ vehicle capacity</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="gallery-section" style="margin-top:1.5rem;">
+            <h3>Portfolio Gallery — Previous Weddings</h3>
+            <div class="portfolio-tabs">
+              <button type="button" class="active">All</button>
+              <button type="button">Traditional</button>
+              <button type="button">Theme Weddings</button>
+              <button type="button">Poruwa Ceremony</button>
+            </div>
+            <div class="gallery-grid-captions">
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#0d7377,#c9a227);"><div class="cover-placeholder">Wedding 2025</div></div>
+                <figcaption><span class="caption-title">Saman & Nimali</span>Traditional Sinhala wedding • 350 guests</figcaption>
+              </figure>
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#14919b,#1a1a2e);"><div class="cover-placeholder">Theme Night</div></div>
+                <figcaption><span class="caption-title">Garden Theme</span>Outdoor reception under fairy lights</figcaption>
+              </figure>
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#095456,#0d7377);"><div class="cover-placeholder">Poruwa</div></div>
+                <figcaption><span class="caption-title">Poruwa Ceremony</span>Traditional setup with floral arch</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="gallery-section" style="margin-top:1.5rem;">
+            <h3>Video Gallery</h3>
+            <div class="gallery-grid-captions">
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#1a1a2e,#095456);">
+                  <div class="cover-placeholder">▶ Virtual Tour</div>
+                  <span class="badge-video">3:45</span>
+                </div>
+                <figcaption><span class="caption-title">360° Virtual Tour</span>Walk through the entire venue</figcaption>
+              </figure>
+              <figure class="gallery-item">
+                <div class="img-wrap" style="background:linear-gradient(135deg,#0d7377,#14919b);">
+                  <div class="cover-placeholder">▶ Highlight Film</div>
+                  <span class="badge-video">2:20</span>
+                </div>
+                <figcaption><span class="caption-title">Venue Highlight</span>Day & night atmosphere</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="gallery-section" style="margin-top:1.5rem;">
+            <h3>Before & After Photos</h3>
+            <div class="before-after">
+              <div class="ba-item">
+                <div style="height:140px;background:linear-gradient(135deg,#636e72,#2d3436);display:flex;align-items:center;justify-content:center;color:white;">Empty Hall</div>
+                <span class="ba-label">BEFORE</span>
+              </div>
+              <div class="ba-item">
+                <div style="height:140px;background:linear-gradient(135deg,#0d7377,#c9a227);display:flex;align-items:center;justify-content:center;color:white;">Fully Decorated</div>
+                <span class="ba-label">AFTER</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Awards & Recognitions -->
+        <section>
+          <h2>Awards & Recognitions</h2>
+          <div class="awards-list">
+            <div class="award-item">🏆 Best Wedding Venue 2024 — Colombo</div>
+            <div class="award-item">⭐ TripAdvisor Travellers Choice</div>
+            <div class="award-item">🥇 Hospitality Excellence Award</div>
+          </div>
+        </section>
+
+        <!-- Team -->
+        <section>
+          <h2>Team Members</h2>
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="team-avatar">R</div>
+              <h4>Ruwan Perera</h4>
+              <span>Venue Manager</span>
+            </div>
+            <div class="team-card">
+              <div class="team-avatar">S</div>
+              <h4>Sanduni Silva</h4>
+              <span>Event Coordinator</span>
+            </div>
+            <div class="team-card">
+              <div class="team-avatar">K</div>
+              <h4>Kasun Fernando</h4>
+              <span>Chef de Cuisine</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reviews -->
+        <section>
+          <h2>Reviews & Ratings</h2>
+          <div id="reviewsList">
+            <div class="review-item">
+              <div class="review-header">
+                <div class="review-avatar">S</div>
+                <div>
+                  <strong>Saman & Nimali</strong>
+                  <div class="stars">★★★★★</div>
+                </div>
+              </div>
+              <p>Absolutely stunning venue. The staff was professional and the package was excellent value. Highly recommend for Colombo weddings.</p>
+            </div>
+            <div class="review-item">
+              <div class="review-header">
+                <div class="review-avatar">A</div>
+                <div>
+                  <strong>Anjali Fernando</strong>
+                  <div class="stars">★★★★☆</div>
+                </div>
+              </div>
+              <p>Beautiful hall and great food. The bridal room was spacious. Would book again for family events.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inquiry Form -->
+        <section id="inquiry">
+          <h2>Send Inquiry / Request Quote</h2>
+          <form id="inquiryForm">
+            <input type="hidden" name="listingId" id="formListingId">
+            <input type="hidden" name="listingName" id="formListingName">
+            <input type="hidden" name="type" value="venue-inquiry">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone / WhatsApp *</label>
+                <input type="tel" id="phone" name="phone" class="form-control" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="eventDate">Preferred Event Date</label>
+                <input type="date" id="eventDate" name="eventDate" class="form-control">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="guests">Expected Guests</label>
+              <input type="number" id="guests" name="guests" class="form-control" min="1" placeholder="e.g. 250">
+            </div>
+            <div class="form-group">
+              <label for="message">Message / Requirements</label>
+              <textarea id="message" name="message" class="form-control" placeholder="Tell us about your event, preferred package, etc."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Inquiry</button>
+          </form>
+        </section>
+      </div>
+
+      <aside class="profile-sidebar">
+        <div>
+          <h3 style="margin-bottom:1rem;font-size:1.1rem;">Contact</h3>
+          <p><strong>Phone:</strong> <a href="tel:+94112345678" id="contactPhone">+94 11 234 5678</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@venue.lk" id="contactEmail">info@venue.lk</a></p>
+          <p><strong>Website:</strong> <a href="#" id="contactWeb" target="_blank" rel="noopener">www.venue.lk</a></p>
+          <div class="mt-2">
+            <a href="#" class="btn btn-whatsapp btn-block" id="sidebarWhatsapp">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:1rem;font-size:1.1rem;">Opening Hours</h3>
+          <ul class="hours-list">
+            <li><span>Monday - Friday</span><span>9:00 AM - 8:00 PM</span></li>
+            <li><span>Saturday</span><span>9:00 AM - 10:00 PM</span></li>
+            <li><span>Sunday</span><span>10:00 AM - 6:00 PM</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:1rem;font-size:1.1rem;">Location</h3>
+          <p id="fullAddress">123 Galle Road, Colombo 03, Sri Lanka</p>
+          <div class="map-placeholder mt-2">
+            📍 Google Maps Integration
+          </div>
+          <a href="#" class="btn btn-outline btn-sm btn-block mt-2" id="directionsBtn">Get Directions</a>
+        </div>
+        <div>
+          <h3 style="margin-bottom:1rem;font-size:1.1rem;">Service Areas</h3>
+          <p id="serviceAreas">Colombo, Gampaha, Kalutara</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border:none;">
+      <span>© 2026 CeylonHost</span>
+      <a href="venues.html" style="color:rgba(255,255,255,0.7);">← Back to Venues</a>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { initInquiryForm, showToast, DEFAULT_VENUES, getGradient } from '../js/app.js';
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || 'v1';
+    const venue = DEFAULT_VENUES.find(v => v.id === id) || DEFAULT_VENUES[0];
+
+    // Populate
+    document.getElementById('venueName').textContent = venue.name;
+    document.getElementById('logoInitial').textContent = venue.name.charAt(0);
+    document.getElementById('venueLocation').textContent = venue.location;
+    document.getElementById('venueRating').textContent = `★ ${venue.rating} (${venue.reviews} reviews)`;
+    document.getElementById('venueShortDesc').textContent = venue.description;
+    document.getElementById('venueDescription').textContent = venue.description + ' Our venue offers world-class facilities, professional staff and customizable packages for weddings, corporate events and celebrations of all sizes. We pride ourselves on exceptional service and attention to detail.';
+    document.getElementById('capacity').textContent = venue.capacity;
+    document.getElementById('formListingId').value = venue.id;
+    document.getElementById('formListingName').value = venue.name;
+    document.title = `${venue.name} | CeylonHost`;
+    document.getElementById('coverImage').style.background = getGradient(venue.id);
+
+    initInquiryForm('inquiryForm', 'inquiries');
+
+    document.getElementById('mobileToggle')?.addEventListener('click', () => {
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+
+    document.getElementById('saveFav')?.addEventListener('click', function() {
+      this.textContent = this.textContent.includes('♡') ? '♥ Saved' : '♡ Save';
+      showToast('Updated favourites');
+    });
+  </script>
+</body>
+</html>

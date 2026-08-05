@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wedding service providers in Sri Lanka - planners, photographers, videographers, decorators, florists, makeup artists and more.">
+  <title>Wedding Service Providers | CeylonHost</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#0d7377"/><path d="M14 32V16h6.5c3.5 0 5.5 1.8 5.5 4.6 0 1.8-1 3.2-2.6 3.9L28 32h-4.2l-3.8-6.5H18V32H14zm4-10h2.3c1.5 0 2.4-.7 2.4-1.9s-.9-1.9-2.4-1.9H18v3.8zM30 32l4.5-16h4.2L43 32h-4.1l-.7-2.8h-4.4L33.1 32H30zm5.2-6h3l-1.5-5.7L35.2 26z" fill="white"/></svg>
+        <span>CeylonHost</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="venues.html" class="nav-link">Venues</a>
+        <a href="services.html" class="nav-link active">Services</a>
+        <a href="restaurants.html" class="nav-link">Restaurants</a>
+        <a href="events.html" class="nav-link">Events</a>
+      </nav>
+      <div class="header-actions">
+        <a href="register-business.html" class="btn btn-outline btn-sm">List Business</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top:2rem;">
+      <div class="container">
+        <h1>Wedding Service Providers</h1>
+        <p style="color:var(--text-light);margin-bottom:1.5rem;">Planners, photographers, videographers, decorators, florists, makeup artists, bridal designers, cake designers, DJs, bands, wedding cars and more.</p>
+
+        <div class="filters-bar">
+          <input type="search" id="searchInput" class="form-control" placeholder="Search services..." style="max-width:200px;">
+          <select id="filterCat" class="form-control">
+            <option value="">All Categories</option>
+            <option value="Wedding Planner">Wedding Planners</option>
+            <option value="Photographer">Photographers</option>
+            <option value="Videographer">Videographers</option>
+            <option value="Decorator">Decorators</option>
+            <option value="Florist">Florists</option>
+            <option value="Makeup">Makeup Artists</option>
+            <option value="Bridal">Bridal Designers</option>
+            <option value="Cake">Cake Designers</option>
+            <option value="DJ">DJs & Bands</option>
+            <option value="Car">Wedding Cars</option>
+          </select>
+          <select id="filterLoc" class="form-control">
+            <option value="">All Locations</option>
+            <option>Colombo</option>
+            <option>Kandy</option>
+            <option>Galle</option>
+            <option>Island-wide</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="applyBtn">Filter</button>
+        </div>
+
+        <div class="listings-grid" id="servicesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border:none;">
+      <span>© 2026 CeylonHost</span>
+      <a href="../index.html" style="color:rgba(255,255,255,0.7);">Home</a>
+    </div>
+  </footer>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { renderListingCard, DEFAULT_SERVICES } from '../js/app.js';
+
+    const list = document.getElementById('servicesList');
+    let data = [...DEFAULT_SERVICES];
+
+    // Extra seed for more categories
+    const extra = [
+      { id:'s5', name:'Bloom & Petal Florists', category:'Florist', location:'Colombo', price:'From LKR 45,000', rating:4.8, reviews:67, experience:'9 years', badge:null },
+      { id:'s6', name:'Glam Bride Makeup Studio', category:'Makeup', location:'Colombo', price:'From LKR 35,000', rating:4.9, reviews:189, experience:'11 years', badge:'Top Rated' },
+      { id:'s7', name:'Silk & Satin Bridal', category:'Bridal', location:'Colombo', price:'From LKR 75,000', rating:4.7, reviews:54, experience:'14 years' },
+      { id:'s8', name:'Sweet Celebrations Cakes', category:'Cake', location:'Kandy', price:'From LKR 25,000', rating:4.8, reviews:112, experience:'7 years', badge:'Popular' },
+      { id:'s9', name:'Beat Masters DJ', category:'DJ', location:'Island-wide', price:'From LKR 40,000', rating:4.6, reviews:88, experience:'10 years' },
+      { id:'s10', name:'Royal Ride Wedding Cars', category:'Car', location:'Colombo', price:'From LKR 30,000', rating:4.7, reviews:45, experience:'8 years' }
+    ];
+    data = data.concat(extra);
+
+    function render(items) {
+      list.innerHTML = items.map(s => renderListingCard(s, 'service')).join('');
+    }
+
+    function filter() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const cat = document.getElementById('filterCat').value;
+      const loc = document.getElementById('filterLoc').value;
+      const filtered = data.filter(s => {
+        const mq = !q || (s.name + s.category + (s.location||'')).toLowerCase().includes(q);
+        const mc = !cat || s.category.includes(cat) || s.category === cat;
+        const ml = !loc || (s.location||'').includes(loc);
+        return mq && mc && ml;
+      });
+      render(filtered);
+    }
+
+    document.getElementById('applyBtn').addEventListener('click', filter);
+    document.getElementById('searchInput').addEventListener('input', filter);
+    document.getElementById('filterCat').addEventListener('change', filter);
+
+    // URL param
+    const params = new URLSearchParams(location.search);
+    const catParam = params.get('cat');
+    if (catParam) {
+      const map = { photographers:'Photographer', videographers:'Videographer', decorators:'Decorator', florists:'Florist', makeup:'Makeup', bridal:'Bridal', cakes:'Cake', dj:'DJ', cars:'Car', planners:'Wedding Planner' };
+      if (map[catParam]) {
+        document.getElementById('filterCat').value = map[catParam];
+      }
+    }
+    filter();
+
+    document.getElementById('mobileToggle')?.addEventListener('click', () => document.getElementById('mainNav').classList.toggle('open'));
+  </script>
+</body>
+</html>

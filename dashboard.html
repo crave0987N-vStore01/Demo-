@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Owner Dashboard | CeylonHost</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <a href="../../index.html" class="logo" style="color:white;">
+          <svg viewBox="0 0 48 48" width="36" height="36" fill="none"><rect width="48" height="48" rx="12" fill="#0d7377"/><path d="M14 32V16h6.5c3.5 0 5.5 1.8 5.5 4.6 0 1.8-1 3.2-2.6 3.9L28 32h-4.2l-3.8-6.5H18V32H14zm4-10h2.3c1.5 0 2.4-.7 2.4-1.9s-.9-1.9-2.4-1.9H18v3.8zM30 32l4.5-16h4.2L43 32h-4.1l-.7-2.8h-4.4L33.1 32H30zm5.2-6h3l-1.5-5.7L35.2 26z" fill="white"/></svg>
+          <span>Owner Panel</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="active">📊 Dashboard</a>
+        <a href="#listings">📋 My Listings</a>
+        <a href="#packages">📦 Packages & Pricing</a>
+        <a href="#media">🖼 Photos & Videos</a>
+        <a href="#inquiries">✉ Inquiries / Leads</a>
+        <a href="#reviews">⭐ Reviews</a>
+        <a href="#analytics">📈 Analytics</a>
+        <a href="#subscription">💳 Subscription</a>
+        <a href="../../index.html">← Back to Site</a>
+      </nav>
+    </aside>
+
+    <div class="dashboard-main">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h1 style="font-size:1.75rem;">Owner Dashboard</h1>
+          <p style="color:var(--text-light);">Manage your business profile, leads and subscriptions.</p>
+        </div>
+        <button class="btn btn-primary" id="addListingBtn">+ Add New Listing</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="statListings">0</h3>
+          <span>Active Listings</span>
+        </div>
+        <div class="stat-card">
+          <h3 id="statInquiries">0</h3>
+          <span>Total Inquiries</span>
+        </div>
+        <div class="stat-card">
+          <h3 id="statViews">0</h3>
+          <span>Profile Views</span>
+        </div>
+        <div class="stat-card">
+          <h3 id="statReviews">0</h3>
+          <span>Reviews</span>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <div style="padding:1.25rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="font-size:1.15rem;">Recent Inquiries</h2>
+          <button class="btn btn-outline btn-sm" id="refreshInquiries">Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Listing</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="inquiriesTable">
+            <tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-light);">No inquiries yet. They will appear here in real-time.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <div style="padding:1.25rem;border-bottom:1px solid var(--border);">
+          <h2 style="font-size:1.15rem;">My Listings</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Business Name</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Views</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="listingsTable">
+            <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-light);">No listings yet. Click "Add New Listing" to get started.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Listing Modal -->
+  <div class="modal-overlay" id="listingModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add / Edit Listing</h3>
+        <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="listingForm">
+        <div class="form-group">
+          <label>Business Name *</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" class="form-control" required>
+            <option value="">Select</option>
+            <option>Wedding Venue</option>
+            <option>Photographer</option>
+            <option>Wedding Planner</option>
+            <option>Decorator</option>
+            <option>Restaurant</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" name="location" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Starting Price</label>
+          <input type="text" name="price" class="form-control" placeholder="From LKR ...">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { db, ref, onValue, push, set, remove, update } from '../../js/firebase-config.js';
+    import { showToast } from '../../js/app.js';
+
+    // Real-time inquiries
+    const inquiriesRef = ref(db, 'inquiries');
+    onValue(inquiriesRef, (snap) => {
+      const tbody = document.getElementById('inquiriesTable');
+      if (!snap.exists()) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-light);">No inquiries yet.</td></tr>';
+        document.getElementById('statInquiries').textContent = '0';
+        return;
+      }
+      const rows = [];
+      let count = 0;
+      snap.forEach(child => {
+        count++;
+        const d = child.val();
+        const date = d.createdAt ? new Date(d.createdAt).toLocaleDateString() : '—';
+        rows.push(`<tr>
+          <td>${date}</td>
+          <td>${d.name || '—'}</td>
+          <td>${d.phone || '—'}</td>
+          <td>${d.listingName || d.type || '—'}</td>
+          <td><span class="facility-badge">${d.status || 'pending'}</span></td>
+          <td><button class="btn btn-outline btn-sm" data-id="${child.key}">View</button></td>
+        </tr>`);
+      });
+      tbody.innerHTML = rows.reverse().join('');
+      document.getElementById('statInquiries').textContent = count;
+    });
+
+    // Listings
+    const listingsRef = ref(db, 'ownerListings');
+    onValue(listingsRef, (snap) => {
+      const tbody = document.getElementById('listingsTable');
+      if (!snap.exists()) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-light);">No listings yet.</td></tr>';
+        document.getElementById('statListings').textContent = '0';
+        return;
+      }
+      const rows = [];
+      let count = 0;
+      snap.forEach(child => {
+        count++;
+        const d = child.val();
+        rows.push(`<tr>
+          <td>${d.name}</td>
+          <td>${d.category}</td>
+          <td><span class="facility-badge">${d.status || 'active'}</span></td>
+          <td>${d.views || 0}</td>
+          <td>
+            <button class="btn btn-outline btn-sm edit-btn" data-id="${child.key}">Edit</button>
+            <button class="btn btn-outline btn-sm del-btn" data-id="${child.key}" style="color:var(--danger);">Delete</button>
+          </td>
+        </tr>`);
+      });
+      tbody.innerHTML = rows.join('');
+      document.getElementById('statListings').textContent = count;
+    });
+
+    // Modal
+    const modal = document.getElementById('listingModal');
+    document.getElementById('addListingBtn').addEventListener('click', () => modal.classList.add('active'));
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+    document.getElementById('listingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      data.status = 'active';
+      data.views = 0;
+      data.createdAt = new Date().toISOString();
+      const newRef = push(ref(db, 'ownerListings'));
+      await set(newRef, data);
+      showToast('Listing saved successfully!');
+      e.target.reset();
+      modal.classList.remove('active');
+    });
+
+    // Delete
+    document.getElementById('listingsTable').addEventListener('click', async (e) => {
+      if (e.target.classList.contains('del-btn')) {
+        if (confirm('Delete this listing?')) {
+          await remove(ref(db, 'ownerListings/' + e.target.dataset.id));
+          showToast('Listing deleted');
+        }
+      }
+    });
+
+    document.getElementById('refreshInquiries')?.addEventListener('click', () => showToast('Data is live — already up to date'));
+  </script>
+</body>
+</html>

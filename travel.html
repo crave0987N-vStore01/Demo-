@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Packages | CeylonHost</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#0d7377"/><path d="M14 32V16h6.5c3.5 0 5.5 1.8 5.5 4.6 0 1.8-1 3.2-2.6 3.9L28 32h-4.2l-3.8-6.5H18V32H14zm4-10h2.3c1.5 0 2.4-.7 2.4-1.9s-.9-1.9-2.4-1.9H18v3.8zM30 32l4.5-16h4.2L43 32h-4.1l-.7-2.8h-4.4L33.1 32H30zm5.2-6h3l-1.5-5.7L35.2 26z" fill="white"/></svg><span>CeylonHost</span></a>
+      <nav class="nav" id="mainNav"><a href="../index.html" class="nav-link">Home</a><a href="travel.html" class="nav-link active">Travel</a></nav>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="section" style="padding-top:2rem;">
+      <div class="container">
+        <h1>Travel Packages</h1>
+        <p style="color:var(--text-light);margin-bottom:2rem;">Curated tours and holiday packages across Sri Lanka.</p>
+        <div class="listings-grid">
+          <article class="listing-card">
+            <div class="listing-image" style="background:linear-gradient(135deg,#0d7377,#14919b);"></div>
+            <div class="listing-body">
+              <span class="listing-category">7 Days</span>
+              <h3 class="listing-title">Classic Sri Lanka Circuit</h3>
+              <div class="listing-location">Colombo • Kandy • Ella • Galle</div>
+              <div class="listing-price"><strong>From LKR 85,000</strong><a href="#" class="btn btn-primary btn-sm">View</a></div>
+            </div>
+          </article>
+          <article class="listing-card">
+            <div class="listing-image" style="background:linear-gradient(135deg,#c9a227,#095456);"></div>
+            <div class="listing-body">
+              <span class="listing-category">4 Days</span>
+              <h3 class="listing-title">Wildlife & Beach Escape</h3>
+              <div class="listing-location">Yala • Mirissa</div>
+              <div class="listing-price"><strong>From LKR 55,000</strong><a href="#" class="btn btn-primary btn-sm">View</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-bottom" style="border:none;"><span>© 2026 CeylonHost</span></div></footer>
+  <script>document.getElementById('mobileToggle')?.addEventListener('click',()=>document.getElementById('mainNav').classList.toggle('open'));</script>
+</body>
+</html>

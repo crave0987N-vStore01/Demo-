@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Profile | CeylonHost</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#0d7377"/><path d="M14 32V16h6.5c3.5 0 5.5 1.8 5.5 4.6 0 1.8-1 3.2-2.6 3.9L28 32h-4.2l-3.8-6.5H18V32H14zm4-10h2.3c1.5 0 2.4-.7 2.4-1.9s-.9-1.9-2.4-1.9H18v3.8zM30 32l4.5-16h4.2L43 32h-4.1l-.7-2.8h-4.4L33.1 32H30zm5.2-6h3l-1.5-5.7L35.2 26z" fill="white"/></svg><span>CeylonHost</span></a>
+      <nav class="nav" id="mainNav"><a href="../index.html" class="nav-link">Home</a><a href="services.html" class="nav-link active">Services</a></nav>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <div class="profile-hero" id="cover"></div>
+    <div class="container profile-header">
+      <div class="profile-header-inner">
+        <div class="profile-logo"><div style="width:100%;height:100%;background:linear-gradient(135deg,#0d7377,#14919b);display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:700;" id="initial">S</div></div>
+        <div class="profile-info">
+          <h1 id="name">Service Provider</h1>
+          <div class="profile-meta"><span id="cat">Category</span> • <span id="loc">Location</span> • <span class="listing-rating" id="rating">★ 4.8</span></div>
+          <p id="desc" style="color:var(--text-light);margin-top:0.5rem;"></p>
+          <div class="profile-actions">
+            <a href="#inquiry" class="btn btn-primary">Send Inquiry</a>
+            <a href="#" class="btn btn-whatsapp">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container profile-content">
+      <div class="profile-main">
+        <section>
+          <h2>About</h2>
+          <p id="fullDesc">Professional service provider with years of experience delivering exceptional results for weddings and events across Sri Lanka.</p>
+        </section>
+        <section>
+          <h2>Services Offered</h2>
+          <ul class="package-features" id="servicesList">
+            <li>Full service coverage</li>
+            <li>Custom packages available</li>
+            <li>Island-wide availability</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Packages</h2>
+          <div class="packages-grid">
+            <div class="package-card">
+              <h4>Basic Package</h4>
+              <div class="package-price">From LKR 75,000</div>
+              <ul class="package-features"><li>Standard coverage</li><li>Digital delivery</li></ul>
+              <button class="btn btn-outline btn-sm btn-block">Request Quote</button>
+            </div>
+            <div class="package-card featured">
+              <h4>Premium Package</h4>
+              <div class="package-price">From LKR 150,000</div>
+              <ul class="package-features"><li>Full day coverage</li><li>Premium album / film</li><li>Assistance team</li></ul>
+              <button class="btn btn-primary btn-sm btn-block">Request Quote</button>
+            </div>
+          </div>
+        </section>
+        
+        <section>
+          <h2>Image & Video Gallery</h2>
+          <div class="gallery-grid-captions">
+            <figure class="gallery-item">
+              <div class="img-wrap" style="background:linear-gradient(135deg,#0d7377,#14919b);"><div class="cover-placeholder">Portfolio 1</div></div>
+              <figcaption><span class="caption-title">Wedding Coverage</span>Full day photography sample</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <div class="img-wrap" style="background:linear-gradient(135deg,#c9a227,#095456);"><div class="cover-placeholder">Portfolio 2</div></div>
+              <figcaption><span class="caption-title">Pre-shoot Session</span>Outdoor engagement photos</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <div class="img-wrap" style="background:linear-gradient(135deg,#1a1a2e,#0d7377);">
+                <div class="cover-placeholder">▶ Showreel</div>
+                <span class="badge-video">1:45</span>
+              </div>
+              <figcaption><span class="caption-title">Video Showreel</span>Cinematic highlight film</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <div class="img-wrap" style="background:linear-gradient(135deg,#14919b,#0d7377);"><div class="cover-placeholder">Album</div></div>
+              <figcaption><span class="caption-title">Premium Album</span>Printed wedding album sample</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="inquiry">
+          <h2>Send Inquiry</h2>
+          <form id="inquiryForm">
+            <input type="hidden" name="listingId" id="lid">
+            <input type="hidden" name="listingName" id="lname">
+            <input type="hidden" name="type" value="service-inquiry">
+            <div class="form-row">
+              <div class="form-group"><label>Name *</label><input type="text" name="name" class="form-control" required></div>
+              <div class="form-group"><label>Phone *</label><input type="tel" name="phone" class="form-control" required></div>
+            </div>
+            <div class="form-group"><label>Email *</label><input type="email" name="email" class="form-control" required></div>
+            <div class="form-group"><label>Message</label><textarea name="message" class="form-control"></textarea></div>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </section>
+      </div>
+      <aside class="profile-sidebar">
+        <div>
+          <h3 style="margin-bottom:1rem;font-size:1.1rem;">Contact</h3>
+          <p>Phone & WhatsApp available on inquiry.</p>
+          <a href="#" class="btn btn-whatsapp btn-block mt-2">Chat on WhatsApp</a>
+        </div>
+        <div>
+          <h3 style="margin-bottom:1rem;font-size:1.1rem;">Experience</h3>
+          <p id="exp">—</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="container footer-bottom" style="border:none;"><span>© 2026 CeylonHost</span></div></footer>
+  <div class="toast-container" id="toastContainer"></div>
+  <script type="module">
+    import { initInquiryForm, DEFAULT_SERVICES, getGradient } from '../js/app.js';
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || 's1';
+    const s = DEFAULT_SERVICES.find(x => x.id === id) || DEFAULT_SERVICES[0];
+    document.getElementById('name').textContent = s.name;
+    document.getElementById('initial').textContent = s.name.charAt(0);
+    document.getElementById('cat').textContent = s.category;
+    document.getElementById('loc').textContent = s.location;
+    document.getElementById('rating').textContent = `★ ${s.rating} (${s.reviews})`;
+    document.getElementById('desc').textContent = s.description || '';
+    document.getElementById('fullDesc').textContent = (s.description || '') + ' We deliver professional, reliable service with attention to detail for every client.';
+    document.getElementById('exp').textContent = s.experience || '—';
+    document.getElementById('lid').value = s.id;
+    document.getElementById('lname').value = s.name;
+    document.getElementById('cover').style.background = getGradient(s.id);
+    document.title = s.name + ' | CeylonHost';
+    initInquiryForm('inquiryForm', 'inquiries');
+    document.getElementById('mobileToggle')?.addEventListener('click', () => document.getElementById('mainNav').classList.toggle('open'));
+  </script>
+</body>
+</html>

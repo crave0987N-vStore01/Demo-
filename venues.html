@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find the best wedding venues in Sri Lanka. Browse halls by capacity, location, facilities and packages.">
+  <title>Wedding Venues | CeylonHost - Sri Lanka Hospitality Platform</title>
+  <link rel="canonical" href="https://hospitality.lk/pages/venues.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Home">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#0d7377"/>
+          <path d="M14 32V16h6.5c3.5 0 5.5 1.8 5.5 4.6 0 1.8-1 3.2-2.6 3.9L28 32h-4.2l-3.8-6.5H18V32H14zm4-10h2.3c1.5 0 2.4-.7 2.4-1.9s-.9-1.9-2.4-1.9H18v3.8zM30 32l4.5-16h4.2L43 32h-4.1l-.7-2.8h-4.4L33.1 32H30zm5.2-6h3l-1.5-5.7L35.2 26z" fill="white"/>
+        </svg>
+        <span>CeylonHost</span>
+      </a>
+      <nav class="nav" id="mainNav" role="navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="venues.html" class="nav-link active">Wedding Venues</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="restaurants.html" class="nav-link">Restaurants</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="travel.html" class="nav-link">Travel</a>
+        <a href="careers.html" class="nav-link">Careers</a>
+      </nav>
+      <div class="header-actions">
+        <a href="register-business.html" class="btn btn-outline btn-sm">List Business</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top:2rem;">
+      <div class="container">
+        <h1>Wedding Venues in Sri Lanka</h1>
+        <p style="color:var(--text-light);margin-bottom:2rem;">Discover the perfect venue for your special day — from luxury ballrooms to scenic outdoor pavilions.</p>
+
+        <div class="filters-bar" role="search">
+          <input type="search" id="searchInput" class="form-control" placeholder="Search venues..." style="max-width:220px;" aria-label="Search venues">
+          <select id="filterDistrict" class="form-control" aria-label="District">
+            <option value="">All Districts</option>
+            <option>Colombo</option>
+            <option>Gampaha</option>
+            <option>Kandy</option>
+            <option>Galle</option>
+            <option>Kalutara</option>
+            <option>Matara</option>
+            <option>Negombo</option>
+            <option>Nuwara Eliya</option>
+          </select>
+          <select id="filterCapacity" class="form-control" aria-label="Capacity">
+            <option value="">Any Capacity</option>
+            <option value="100">Up to 100</option>
+            <option value="300">100 - 300</option>
+            <option value="500">300 - 500</option>
+            <option value="800">500+</option>
+          </select>
+          <select id="filterType" class="form-control" aria-label="Venue type">
+            <option value="">All Types</option>
+            <option>Indoor</option>
+            <option>Outdoor</option>
+            <option>Hotel</option>
+            <option>Garden</option>
+            <option>Beach</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="applyFilters">Apply Filters</button>
+        </div>
+
+        <div id="venuesList" class="listings-grid">
+          <!-- Loaded dynamically -->
+        </div>
+        <div id="noResults" class="text-center hidden" style="padding:3rem;">
+          <p>No venues match your filters. Try adjusting your search.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding:1.5rem 0;">
+        <span>© 2026 CeylonHost. All rights reserved.</span>
+        <a href="../index.html" style="color:rgba(255,255,255,0.7);">Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    import { db, ref, onValue, get, query, limitToLast } from '../js/firebase-config.js';
+    import { renderListingCard, DEFAULT_VENUES, showToast } from '../js/app.js';
+
+    const listEl = document.getElementById('venuesList');
+    const noResults = document.getElementById('noResults');
+    let allVenues = [];
+
+    async function loadVenues() {
+      try {
+        const snap = await get(ref(db, 'venues'));
+        if (snap.exists()) {
+          allVenues = [];
+          snap.forEach(c => allVenues.push({ id: c.key, ...c.val() }));
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+      if (allVenues.length === 0) allVenues = [...DEFAULT_VENUES];
+      render(allVenues);
+    }
+
+    function render(items) {
+      if (items.length === 0) {
+        listEl.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+      listEl.innerHTML = items.map(v => renderListingCard(v, 'venue')).join('');
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const district = document.getElementById('filterDistrict').value;
+      const type = document.getElementById('filterType').value;
+      let filtered = allVenues.filter(v => {
+        const matchQ = !q || (v.name + ' ' + (v.location||'') + ' ' + (v.description||'')).toLowerCase().includes(q);
+        const matchD = !district || (v.district === district || (v.location||'').includes(district));
+        const matchT = !type || (v.venueType === type || (v.description||'').toLowerCase().includes(type.toLowerCase()));
+        return matchQ && matchD && matchT;
+      });
+      render(filtered);
+    }
+
+    document.getElementById('applyFilters').addEventListener('click', applyFilters);
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+    // Mobile nav
+    document.getElementById('mobileToggle')?.addEventListener('click', () => {
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+
+    // Check URL params
+    const params = new URLSearchParams(location.search);
+    if (params.get('q')) {
+      document.getElementById('searchInput').value = params.get('q');
+    }
+
+    loadVenues();
+  </script>
+</body>
+</html>
